@@ -1,0 +1,1498 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EcoWorld - Blog Ambiental</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+font-family:'Poppins',sans-serif;
+background:#e8f5e9;
+color:#2e2e2e;
+overflow-x:hidden;
+transition: background 0.4s, color 0.4s;
+}
+body.dark{
+background:#0d1f0f;
+color:#e0ffe3;
+}
+body.dark .hero{
+background:#122114;
+}
+body.dark .hero h1{ color:#66bb6a; }
+body.dark .hero p{ color:#a5c8a8; }
+body.dark .frase-eco{ color:#81c784; }
+body.dark .timer{ color:#66bb6a; }
+body.dark .card{
+background:#1a2e1c;
+}
+body.dark .card h3{ color:#66bb6a; }
+body.dark .card p{ color:#a5c8a8; }
+body.dark .date{ color:#7aad7f; }
+body.dark .challenge-box{
+background:#1a2e1c;
+border: 1px solid #2a5c2e;
+}
+body.dark .challenge-box label{ color:#e0ffe3; }
+body.dark .challenge-box input,
+body.dark .challenge-box select{
+background:#0d1f0f;
+color:#e0ffe3;
+border-color:#3a5c3e;
+}
+body.dark #resultado{ color:#66bb6a; }
+body.dark .barra-container{ background:#1e3a20; }
+body.dark .rank-item{
+background:#1e3320;
+color:#e0ffe3;
+}
+body.dark .rank-item:hover{ background:#2a4a2e; }
+body.dark .stat-box{
+background:#1a2e1c;
+border:1px solid #2a5c2e;
+}
+body.dark .stat-box h2{ color:#66bb6a; }
+body.dark .stat-box p{ color:#a5c8a8; }
+body.dark .impacto{
+background:#0f2211;
+border-color:#2a5c2e;
+}
+body.dark .impacto h3{ color:#66bb6a; }
+body.dark .impacto p{ color:#81c784; }
+body.dark .galeria img{ filter:brightness(0.85); }
+body.dark footer{ background:#061008; }
+body.dark .page > h1{ color:#66bb6a; }
+
+
+.topbar{
+position:fixed;
+top:0; left:0; right:0;
+height:58px;
+background:#1b5e20;
+z-index:1001;
+display:flex;
+align-items:center;
+justify-content:space-between;
+padding:0 18px 0 65px;
+box-shadow:0 2px 12px rgba(0,0,0,0.3);
+}
+.topbar-right{
+display:flex;
+align-items:center;
+gap:12px;
+}
+
+
+.menu-btn{
+font-size:26px;
+cursor:pointer;
+background:transparent;
+color:white;
+border:none;
+position:fixed;
+top:14px;
+left:16px;
+z-index:1002;
+transition:0.3s;
+}
+.menu-btn:hover{ color:#a5d6a7; transform:scale(1.1); }
+
+
+.dark-toggle{
+background:rgba(255,255,255,0.15);
+border:2px solid rgba(255,255,255,0.3);
+color:white;
+padding:5px 13px;
+border-radius:20px;
+cursor:pointer;
+font-size:13px;
+font-weight:600;
+font-family:'Poppins',sans-serif;
+transition:0.3s;
+display:flex;
+align-items:center;
+gap:5px;
+}
+.dark-toggle:hover{ background:rgba(255,255,255,0.25); }
+
+
+.music-player{
+display:flex;
+align-items:center;
+gap:8px;
+background:rgba(255,255,255,0.1);
+border:1px solid rgba(255,255,255,0.25);
+border-radius:20px;
+padding:5px 13px;
+}
+.music-btn{
+background:none;
+border:none;
+color:white;
+font-size:17px;
+cursor:pointer;
+line-height:1;
+padding:0;
+transition:0.2s;
+}
+.music-btn:hover{ transform:scale(1.2); }
+.music-label{
+color:rgba(255,255,255,0.9);
+font-size:12px;
+font-weight:600;
+}
+.music-wave{
+display:flex;
+align-items:center;
+gap:2px;
+height:16px;
+}
+.music-wave span{
+display:block;
+width:3px;
+background:#81c784;
+border-radius:2px;
+animation:wave 0.8s ease-in-out infinite;
+}
+.music-wave span:nth-child(1){ height:6px;  animation-delay:0s; }
+.music-wave span:nth-child(2){ height:14px; animation-delay:0.15s; }
+.music-wave span:nth-child(3){ height:10px; animation-delay:0.3s; }
+.music-wave span:nth-child(4){ height:14px; animation-delay:0.45s; }
+.music-wave.paused span{ animation-play-state:paused; }
+@keyframes wave{
+0%,100%{ transform:scaleY(0.5); }
+50%{ transform:scaleY(1.3); }
+}
+
+.sidebar{
+width:270px;
+height:100vh;
+background:#1b5e20;
+position:fixed;
+top:0;
+left:-270px;
+transition:0.4s;
+padding-top:70px;
+overflow:auto;
+z-index:999;
+box-shadow:5px 0 20px rgba(0,0,0,0.2);
+}
+.sidebar.active{
+left:0;
+}
+.sidebar h2{
+text-align:center;
+color:white;
+margin-bottom:20px;
+font-size:30px;
+}
+.sidebar button{
+width:100%;
+padding:14px;
+background:#2e7d32;
+border:none;
+color:white;
+cursor:pointer;
+font-size:15px;
+text-align:left;
+padding-left:20px;
+transition:0.3s;
+font-weight:600;
+font-family:'Poppins',sans-serif;
+}
+.sidebar button:hover{
+background:#43a047;
+padding-left:30px;
+}
+.submenu{
+display:none;
+background:#145a17;
+}
+.submenu button{
+padding-left:40px;
+}
+
+
+.content{
+padding:75px 40px 40px;
+transition:0.4s;
+}
+.content.shift{
+margin-left:270px;
+}
+.page{
+display:none;
+animation:fadePage 0.5s;
+}
+.page.active{
+display:block;
+}
+
+@keyframes fadePage{
+from{ opacity:0; transform:translateY(20px); }
+to{ opacity:1; transform:translateY(0); }
+}
+
+
+.hero{
+background:white;
+padding:60px;
+border-radius:20px;
+box-shadow:0 10px 25px rgba(0,0,0,0.08);
+text-align:center;
+margin-bottom:30px;
+position:relative;
+overflow:hidden;
+transition:background 0.4s;
+}
+.hero::before{
+content:"";
+position:absolute;
+width:300px;
+height:300px;
+background:rgba(67,160,71,0.1);
+border-radius:50%;
+top:-120px;
+right:-120px;
+}
+.hero h1{
+color:#1b5e20;
+margin-bottom:15px;
+font-size:45px;
+}
+.hero p{
+font-size:17px;
+line-height:1.7;
+color:#555;
+}
+.frase-eco{
+margin-top:25px;
+font-size:22px;
+font-weight:bold;
+color:#2e7d32;
+animation:fade 1s;
+}
+@keyframes fade{
+from{ opacity:0; }
+to{ opacity:1; }
+}
+
+
+.blog-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+gap:25px;
+}
+
+
+.card{
+height:370px;
+perspective:1000px;
+cursor:pointer;
+border-radius:15px;
+}
+.card-inner{
+position:relative;
+width:100%; height:100%;
+transform-style:preserve-3d;
+transition:transform 0.6s cubic-bezier(0.4,0,0.2,1);
+border-radius:15px;
+}
+.card.flipped .card-inner{
+transform:rotateY(180deg);
+}
+.card-front, .card-back{
+position:absolute;
+width:100%; height:100%;
+backface-visibility:hidden;
+border-radius:15px;
+overflow:hidden;
+box-shadow:0 8px 20px rgba(0,0,0,0.08);
+}
+
+.card-front{
+background:white;
+display:flex;
+flex-direction:column;
+transition:background 0.4s;
+}
+body.dark .card-front{ background:#1a2e1c; }
+.card-front img{
+width:100%; height:200px;
+object-fit:cover;
+transition:transform 0.5s;
+flex-shrink:0;
+}
+.card:hover .card-front img{ transform:scale(1.06); }
+.card-front-content{
+padding:18px;
+flex:1;
+}
+.card-front-content .date{ font-size:12px; color:#888; margin-bottom:8px; }
+body.dark .card-front-content .date{ color:#7aad7f; }
+.card-front-content h3{ color:#1b5e20; margin-bottom:8px; }
+body.dark .card-front-content h3{ color:#66bb6a; }
+.card-front-content p{ font-size:13px; color:#555; line-height:1.5; }
+body.dark .card-front-content p{ color:#a5c8a8; }
+.card-hint{
+font-size:11px; color:#43a047;
+text-align:right; padding:6px 16px 10px;
+font-weight:600;
+}
+
+.card-back{
+background:linear-gradient(135deg,#1b5e20,#2e7d32,#43a047);
+transform:rotateY(180deg);
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+padding:28px;
+text-align:center;
+color:white;
+}
+.card-back .back-icon{ font-size:44px; margin-bottom:14px; }
+.card-back h3{ font-size:18px; margin-bottom:10px; }
+.card-back p{ font-size:13px; line-height:1.7; opacity:0.92; }
+.card-back .back-tag{
+margin-top:18px;
+background:rgba(255,255,255,0.2);
+padding:5px 14px;
+border-radius:20px;
+font-size:11px;
+font-weight:600;
+}
+
+
+.challenge-box{
+background:white;
+padding:30px;
+border-radius:15px;
+box-shadow:0 8px 20px rgba(0,0,0,0.08);
+margin-top:20px;
+transition:background 0.4s;
+}
+.challenge-box label{
+display:block;
+margin-top:15px;
+margin-bottom:8px;
+font-weight:600;
+}
+.challenge-box input,
+.challenge-box select{
+width:100%;
+padding:12px;
+border-radius:10px;
+border:1px solid #ccc;
+font-size:15px;
+outline:none;
+transition:0.3s;
+font-family:'Poppins',sans-serif;
+}
+.challenge-box input:focus,
+.challenge-box select:focus{
+border-color:#43a047;
+box-shadow:0 0 10px rgba(67,160,71,0.3);
+}
+.challenge-box button{
+background:#1b5e20;
+color:white;
+padding:12px 20px;
+border:none;
+border-radius:10px;
+cursor:pointer;
+margin-top:20px;
+font-size:16px;
+font-weight:bold;
+transition:0.3s;
+font-family:'Poppins',sans-serif;
+}
+.challenge-box button:hover{
+background:#43a047;
+transform:scale(1.05);
+}
+#resultado{
+margin-top:20px;
+font-size:22px;
+font-weight:bold;
+color:#1b5e20;
+line-height:1.7;
+}
+
+
+.barra-container{
+width:100%;
+height:30px;
+background:#c8e6c9;
+border-radius:20px;
+overflow:hidden;
+margin-top:20px;
+}
+.barra{
+height:100%;
+width:0%;
+background:linear-gradient(90deg,#43a047,#1b5e20);
+transition:1s;
+}
+
+
+.ranking{
+margin-top:20px;
+}
+.rank-item{
+background:#f1f8f2;
+padding:15px;
+border-radius:10px;
+margin-bottom:10px;
+display:flex;
+justify-content:space-between;
+font-weight:600;
+transition:0.3s;
+}
+.rank-item:hover{
+transform:scale(1.02);
+background:#dcedc8;
+}
+
+
+.timer{
+font-size:55px;
+font-weight:bold;
+color:#1b5e20;
+margin-top:20px;
+}
+
+
+.stats{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:20px;
+margin-top:30px;
+}
+.stat-box{
+background:white;
+padding:30px;
+border-radius:15px;
+text-align:center;
+box-shadow:0 8px 20px rgba(0,0,0,0.08);
+transition:0.3s, background 0.4s;
+}
+.stat-box:hover{
+transform:translateY(-5px);
+}
+.stat-box h2{
+color:#1b5e20;
+font-size:28px;
+margin-bottom:10px;
+}
+
+
+.impacto-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+gap:15px;
+margin-top:15px;
+}
+.impacto{
+background:#e8f5e9;
+padding:20px 15px;
+border-radius:12px;
+text-align:center;
+border:1px solid #c8e6c9;
+transition:0.3s;
+}
+.impacto:hover{
+transform:translateY(-3px);
+box-shadow:0 6px 15px rgba(0,0,0,0.08);
+}
+.impacto h3{
+color:#1b5e20;
+font-size:16px;
+margin-bottom:8px;
+}
+.impacto p{
+font-size:24px;
+font-weight:700;
+color:#2e7d32;
+}
+
+
+.galeria{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:20px;
+margin-top:30px;
+}
+.galeria img{
+width:100%;
+height:220px;
+object-fit:cover;
+border-radius:15px;
+transition:0.4s;
+cursor:pointer;
+box-shadow:0 8px 20px rgba(0,0,0,0.1);
+}
+.galeria img:hover{
+transform:scale(1.05);
+}
+
+
+footer{
+background:#1b5e20;
+color:white;
+text-align:center;
+padding:25px;
+margin-top:50px;
+font-size:15px;
+transition:background 0.4s;
+}
+
+
+@media(max-width:768px){
+.content{
+padding:75px 20px 30px;
+}
+.hero{
+padding:35px;
+}
+.hero h1{
+font-size:35px;
+}
+.timer{
+font-size:35px;
+}
+.music-label{ display:none; }
+}
+
+</style>
+</head>
+
+<body>
+
+
+<audio id="bgMusic" loop>
+  <source src="musica.mp3" type="audio/mpeg">
+</audio>
+
+
+<div class="topbar">
+  <button class="menu-btn" onclick="toggleMenu()">☰</button>
+  <div class="topbar-right">
+    
+    <div class="music-player">
+      <button class="music-btn" id="musicBtn" onclick="toggleMusic()">▶</button>
+      <span class="music-label">musica</span>
+      <div class="music-wave paused" id="musicWave">
+        <span></span><span></span><span></span><span></span>
+      </div>
+    </div>
+  
+    <button class="dark-toggle" onclick="toggleDark()">
+      <span id="darkIcon"></span>
+      <span id="darkLabel">Oscuro</span>
+    </button>
+  </div>
+</div>
+
+<div class="sidebar" id="sidebar">
+  <h2>EcoWorld</h2>
+  <button onclick="cambiarPagina('inicio')"> Inicio</button>
+  <button onclick="toggleSubmenu('submenuAgua')">Cuidado del Agua ▼</button>
+  <div class="submenu" id="submenuAgua">
+    <button onclick="cambiarPagina('nacionales')">Nacionales</button>
+    <button onclick="cambiarPagina('municipales')">Municipales</button>
+    <button onclick="cambiarPagina('mundiales')">Mundiales</button>
+  </div>
+  <button onclick="toggleSubmenu('submenuClima')"> Cambio Climático ▼</button>
+  <div class="submenu" id="submenuClima">
+    <button onclick="cambiarPagina('climaNacional')">Nacionales</button>
+
+    <button onclick="cambiarPagina('climaMundial')">Mundiales</button>
+  </div>
+  <button onclick="cambiarPagina('eco')"> Eco Challenge</button>
+  <button onclick="cambiarPagina('estadisticas')"> Estadísticas</button>
+  <button onclick="cambiarPagina('galeria')"> Galería</button>
+  <button onclick="cambiarPagina('nosotros')"> Sobre Nosotros</button>
+  <button onclick="cambiarPagina('contacto')"> Contacto</button>
+</div>
+
+<div class="content" id="content">
+
+  
+  <div id="inicio" class="page active">
+    <div class="hero">
+      <h1>EcoWorld </h1>
+      <p>Blog ambiental sobre el cuidado del agua, cambio climático y conciencia ecológica.</p>
+      <div class="timer" id="clock"></div>
+      <div class="frase-eco" id="ecoFrase"></div>
+    </div>
+  </div>
+
+  
+  <div id="nacionales" class="page">
+    <h1> Agua - Nacional</h1><br>
+    <div class="blog-grid">
+
+      <div class="card" onclick="flipCard(this)">
+        <div class="card-inner">
+          <div class="card-front">
+            <img src="num10.jpg">
+            <div class="card-front-content">
+              <div class="date">Abril 2024</div>
+              <h3>Presas con bajo nivel</h3>
+              <p>Presas del país registran niveles históricamente bajos por falta de lluvias; alertan sobre posibles racionamientos</p>
+            </div>
+            <div class="card-hint"></div>
+          </div>
+          <div class="card-back">
+            <div class="back-icon"></div>
+            <h3>Presas con bajo nivel</h3>
+            <p>Presas del país registran niveles históricamente bajos por falta de lluvias; alertan sobre posibles racionamientos.</p>
+            <div class="back-tag">Abril 2024 · Nacional</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" onclick="flipCard(this)">
+        <div class="card-inner">
+          <div class="card-front">
+            <img src="num11.jpg">
+            <div class="card-front-content">
+              <div class="date">Marzo 2024</div>
+              <h3>Escasez de agua</h3>
+              <p>: Ciudades del norte y centro enfrentan cortes intermitentes y programas de distribución controlada</p>
+            </div>
+            <div class="card-hint"></div>
+          </div>
+          <div class="card-back">
+            <div class="back-icon"></div>
+            <h3>Escasez de agua</h3>
+            <p>El gobierno anuncia nuevas infraestructuras hídricas para mejorar el acceso en zonas rurales</p>
+            <div class="back-tag">Marzo 2024 · Nacional</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" onclick="flipCard(this)">
+        <div class="card-inner">
+          <div class="card-front">
+            <img src="num12.jpg">
+            <div class="card-front-content">
+              <div class="date">Febrero 2024</div>
+              <h3>Nuevos proyectos hidráulicos</h3>
+              <p>El gobierno anuncia la construcción de nuevas infraestructuras para mejorar el acceso al agua potable en zonas rurales.</p>
+            </div>
+            <div class="card-hint"></div>
+          </div>
+          <div class="card-back">
+            <div class="back-icon"></div>
+            <h3>Nuevos proyectos hidráulicos</h3>
+            <p>La inversión en infraestructura hidráulica busca llevar agua potable a comunidades rurales que han carecido de este servicio por décadas.</p>
+            <div class="back-tag">Junio 2024 · Nacional</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" onclick="flipCard(this)">
+        <div class="card-inner">
+          <div class="card-front">
+            <img src="num13.jpg">
+            <div class="card-front-content">
+              <div class="date">Enero 2024</div>
+              <h3>Campañas de ahorro</h3>
+              <p>Se intensifican campañas nacionales para reducir el consumo doméstico de agua y fomentar su uso responsable.</p>
+            </div>
+            <div class="card-hint"></div>
+          </div>
+          <div class="card-back">
+            <div class="back-icon"></div>
+            <h3>Campañas de ahorro</h3>
+            <p>Intensifican campañas nacionales para reducir el consumo doméstico y promover el uso responsable</p>
+            <div class="back-tag">Enero 2024 · Nacional</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  
+  <div id="municipales" class="page">
+    <h1> Agua - Municipal</h1><br>
+    <div class="blog-grid">
+
+      <div class="card" onclick="flipCard(this)">
+        <div class="card-inner">
+          <div class="card-front">
+            <img src="num3.jpg">
+            <div class="card-front-content">
+              <div class="date">Abril 2026</div>
+              <h3>Fuga reparada</h3>
+              <p>OOMAPAS solucionó fuga en colonia principal.</p>
+            </div>
+            <div class="card-hint"></div>
+          </div>
+          <div class="card-back">
+            <div class="back-icon"></div>
+            <h3>Fuga reparada</h3>
+            <p>OOMAPAS atendió la fuga en tiempo récord, evitando el desperdicio de miles de litros. El servicio fue restituido en menos de 12 horas.</p>
+            <div class="back-tag">Abril 2026 · Municipal</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" onclick="flipCard(this)">
+        <div class="card-inner">
+          <div class="card-front">
+            <img src="num4.jpg">
+            <div class="card-front-content">
+              <div class="date">Marzo 2026</div>
+              <h3>Nueva tubería</h3>
+              <p>Mejoran drenaje del municipio.</p>
+            </div>
+            <div class="card-hint"></div>
+          </div>
+          <div class="card-back">
+            <div class="back-icon"></div>
+            <h3>Nueva tubería</h3>
+            <p>Se instalaron kilómetros de tubería nueva para reemplazar la red antigua que causaba constantes fugas y contaminación del agua potable.</p>
+            <div class="back-tag">Marzo 2026 · Municipal</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" onclick="flipCard(this)">
+        <div class="card-inner">
+          <div class="card-front">
+            <img src="num5.jpg">
+            <div class="card-front-content">
+              <div class="date">Febrero 2026</div>
+              <h3>Rehabilitación hidráulica</h3>
+              <p>Buscan mejorar distribución del agua.</p>
+            </div>
+            <div class="card-hint"></div>
+          </div>o
+          <div class="card-back">
+            <div class="back-icon"></div>
+            <h3>Rehabilitación hidráulica</h3>
+            <p>Plan de rehabilitación beneficia a varias colonias con baja presión. Incluye modernización de bombas y medidores digitales para detectar fugas.</p>
+            <div class="back-tag">Febrero 2026 · Municipal</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" onclick="flipCard(this)">
+        <div class="card-inner">
+          <div class="card-front">
+            <img src="NUM6.jpg">
+            <div class="card-front-content">
+              <div class="date">Enero 2023</div>
+              <h3>Mantenimiento de pozos</h3>
+              <p>Trabajos preventivos para evitar fallas.</p>
+            </div>
+            <div class="card-hint"></div>
+          </div>
+          <div class="card-back">
+            <div class="back-icon"></div>
+            <h3>Mantenimiento de pozos</h3>
+            <p>El mantenimiento preventivo garantiza el abastecimiento durante la temporada de calor, cuando la demanda de agua sube considerablemente.</p>
+            <div class="back-tag">Enero 2023 · Municipal</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+ 
+  <div id="mundiales" class="page">
+    <h1> Agua - Mundial</h1><br>
+    <div class="blog-grid">
+
+      <div class="card" onclick="flipCard(this)">
+        <div class="card-inner">
+          <div class="card-front">
+            <img src="num14.jpg">
+            <div class="card-front-content">
+              <div class="date">Abril 2023</div>
+              <h3>Crisis de agua en India</h3>
+              <p>Sequías severas en varias regiones de India afectan la agricultura y a millones de personas.</p>
+            </div>
+            <div class="card-hint"></div>
+          </div>
+          <div class="card-back">
+            <div class="back-icon">🇮🇳</div>
+            <h3>Crisis de agua en India</h3>
+            <p>Millones de personas en el norte de India enfrentan escasez crítica. Los reservorios están al mínimo de su capacidad histórica.</p>
+            <div class="back-tag">Abril 2023 · Mundial</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" onclick="flipCard(this)">
+        <div class="card-inner">
+          <div class="card-front">
+            <img src="num15.jpg">
+            <div class="card-front-content">
+              <div class="date">Marzo 2023</div>
+              <h3>ONU alerta escasez hídrica</h3>
+              <p>La ONU advierte que la escasez de agua podría afectar a más del 40% de la población mundial.</p>
+            </div>
+            <div class="card-hint"></div>
+          </div>
+          <div class="card-back">
+            <div class="back-icon"></div>
+            <h3>ONU alerta escasez hídrica</h3>
+            <p>Sin medidas urgentes, miles de millones de personas vivirán en zonas con estrés hídrico severo para mediados de siglo.</p>
+            <div class="back-tag">Marzo 2023 · Mundial</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" onclick="flipCard(this)">
+        <div class="card-inner">
+          <div class="card-front">
+            <img src="num16.jpg">
+            <div class="card-front-content">
+              <div class="date">Febrero 2023</div>
+              <h3>Europa limpia ríos</h3>
+              <p>Programas ambientales logran avances significativos en la limpieza de ríos altamente contaminados.</p>
+            </div>
+            <div class="card-hint"></div>
+          </div>
+          <div class="card-back">
+            <div class="back-icon"></div>
+            <h3>Europa limpia ríos</h3>
+            <p>Grandes ríos europeos muestran su mejor calidad del agua en décadas gracias a fuertes inversiones en plantas de tratamiento y regulación industrial.</p>
+            <div class="back-tag">Febrero 2023 · Mundial</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" onclick="flipCard(this)">
+        <div class="card-inner">
+          <div class="card-front">
+            <img src="num17.jpg">
+            <div class="card-front-content">
+              <div class="date">Enero 2023</div>
+              <h3>África mejora agua potable</h3>
+              <pNuevos sistemas de pozos y filtración mejoran el acceso al agua potable en comunidades rurales.</p>
+            </div>
+            <div class="card-hint"></div>
+          </div>
+          <div class="card-back">
+            <div class="back-icon"></div>
+            <h3>África mejora agua potable</h3>
+            <p>Sistemas de filtración solar llevan agua potable limpia a millones de personas en comunidades rurales de África subsahariana por primera vez.</p>
+            <div class="back-tag">Enero 2023 · Mundial</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  
+  <div id="climaNacional" class="page">
+    <h1>🌦 Cambio Climático Nacional</h1><br>
+    <div class="blog-grid">
+
+      <div class="card" onclick="flipCard(this)">
+        <div class="card-inner">
+          <div class="card-front">
+            <img src="num18.jpg">
+            <div class="card-front-content">
+              <div class="date">Abril 2024</div>
+              <h3>Temperaturas récord</h3>
+              <p>El país registra olas de calor históricas que superan récords de temperatura de los últimos años</p>
+            </div>
+            <div class="card-hint"></div>
+          </div>
+          <div class="card-back">
+            <div class="back-icon"></div>
+            <h3>Temperaturas récord</h3>
+            <p>México supera récords históricos de temperatura. Las autoridades activaron protocolos de emergencia y abrieron centros de hidratación en todo el país.</p>
+            <div class="back-tag">Abril 2024 · Nacional</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" onclick="flipCard(this)">
+        <div class="card-inner">
+          <div class="card-front">
+            <img src="num21.jpg">
+            <div class="card-front-content">
+              <div class="date">Marzo 2024</div>
+              <h3>Sequías prolongadas</h3>
+              <p>Estados del norte enfrentan sequía crítica con severas pérdidas en agricultura y ganadería</p>
+            </div>
+            <div class="card-hint"></div>
+          </div>
+          <div class="card-back">
+            <div class="back-icon"></div>
+            <h3>Sequías prolongadas</h3>
+            <p>La peor sequía en décadas afecta los estados del norte. Se perdió gran parte de la cosecha de maíz generando alertas de seguridad alimentaria.</p>
+            <div class="back-tag">Marzo 2024 · Nacional</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" onclick="flipCard(this)">
+        <div class="card-inner">
+          <div class="card-front">
+            <img src="num19.jpg">
+            <div class="card-front-content">
+              <div class="date">Febrero 2024</div>
+              <h3>Incendios forestales</h3>
+              <p>El aumento drástico de temperaturas provoca más incendios en zonas boscosas del país</p>
+            </div>
+            <div class="card-hint"></div>
+          </div>
+          <div class="card-back">
+            <div class="back-icon"></div>
+            <h3>Incendios forestales</h3>
+            <p>Se registraron miles de incendios forestales afectando cientos de miles de hectáreas. La CONAFOR desplegó brigadas de emergencia en múltiples estados.</p>
+            <div class="back-tag">Febrero 2024 · Nacional</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" onclick="flipCard(this)">
+        <div class="card-inner">
+          <div class="card-front">
+            <img src="num22.jpg">
+            <div class="card-front-content">
+              <div class="date">Enero 2024</div>
+              <h3>Energía solar</h3>
+              <p>México expande proyectos de energía solar como alternativa limpia y renovable.</p>
+            </div>
+            <div class="card-hint"></div>
+          </div>
+          <div class="card-back">
+            <div class="back-icon"></div>
+            <h3>Energía solar</h3>
+            <p>México se posiciona entre los mayores productores de energía solar en América. El objetivo es llegar al 40% de energía limpia para 2030.</p>
+            <div class="back-tag">Enero 2024 · Nacional</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+
+
+  <div id="climaMundial" class="page">
+    <h1> Cambio Climático Mundial</h1><br>
+    <div class="blog-grid">
+
+      <div class="card" onclick="flipCard(this)">
+        <div class="card-inner">
+          <div class="card-front">
+            <img src="num24.jpg">
+            <div class="card-front-content">
+              <div class="date">Abril 2023</div>
+              <h3>Olas de calor extremas</h3>
+              <p>Europa registra temperaturas récord que impactan la salud pública y las infraestructuras urbanas.</p>
+            </div>
+            <div class="card-hint"></div>
+          </div>
+          <div class="card-back">
+            <div class="back-icon"></div>
+            <h3>Olas de calor extremas</h3>
+            <p>Varios países europeos rompen récords de temperatura. Los sistemas de salud declaran emergencia climática ante el aumento de casos de golpe de calor.</p>
+            <div class="back-tag">Abril 2023 · Mundial</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" onclick="flipCard(this)">
+        <div class="card-inner">
+          <div class="card-front">
+            <img src="num22.jpg">
+            <div class="card-front-content">
+              <div class="date">Marzo 2023</div>
+              <h3>Deshielo acelerado</h3>
+              <p>Glaciares continúan perdiendo masa y volumen a un ritmo alarmante a nivel global.</p>
+            </div>
+            <div class="card-hint"></div>
+          </div>
+          <div class="card-back">
+            <div class="back-icon"></div>
+            <h3>Deshielo acelerado</h3>
+            <p>Científicos advierten que el colapso de glaciares clave podría elevar el nivel del mar de forma significativa, afectando costas en todo el mundo.</p>
+            <div class="back-tag">Marzo 2023 · Mundial</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" onclick="flipCard(this)">
+        <div class="card-inner">
+          <div class="card-front">
+            <img src="num25.jpg">
+            <div class="card-front-content">
+              <div class="date">Febrero 2023</div>
+              <h3>Incendios forestales</h3>
+              <p>Incendios forestales masivos afectan grandes extensiones de bosques en distintos continentes</p>
+            </div>
+            <div class="card-hint"></div>
+          </div>
+          <div class="card-back">
+            <div class="back-icon"></div>
+            <h3>Incendios forestales</h3>
+            <p>Incendios en múltiples continentes quemaron millones de hectáreas de bosque, liberando enormes cantidades de CO₂ y afectando la biodiversidad.</p>
+            <div class="back-tag">Febrero 2023 · Mundial</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" onclick="flipCard(this)">
+        <div class="card-inner">
+          <div class="card-front">
+            <img src="num23.jpg">
+            <div class="card-front-content">
+              <div class="date">Enero 2023</div>
+              <h3>Energía renovable crece</h3>
+              <p>La adopción y uso de energías limpias crece rápidamente en los países desarrollados</p>
+            </div>
+            <div class="card-hint"></div>
+          </div>
+          <div class="card-back">
+            <div class="back-icon"></div>
+            <h3>Energía renovable crece</h3>
+            <p>Por primera vez las energías renovables generan más del 50% de la electricidad mundial. Solar y eólica lideran el crecimiento con inversiones históricas.</p>
+            <div class="back-tag">Enero 2023 · Mundial</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div id="eco" class="page">
+
+    <h1> Eco Challenge</h1><br>
+
+    <!-- FORMULARIO -->
+    <div class="challenge-box">
+      <h2>Calcula tus puntos ecológicos</h2>
+
+      <label>Tu nombre</label>
+      <input type="text" id="nombre" placeholder="Escribe tu nombre">
+
+      <!-- PREGUNTAS ORIGINALES -->
+      <label> ¿Cuánto tardas en bañarte?</label>
+      <select id="ducha">
+        <option value="5">5 minutos</option>
+        <option value="8">8 minutos</option>
+        <option value="10">10 minutos</option>
+        <option value="15">15 minutos</option>
+        <option value="20">20 minutos</option>
+      </select>
+
+      <label> ¿Cuántas veces reutilizas agua?</label>
+      <select id="agua">
+        <option value="1">1 vez</option>
+        <option value="2">2 veces</option>
+        <option value="3">3 veces</option>
+        <option value="4">4 veces</option>
+        <option value="5">5 veces</option>
+      </select>
+
+      <label> ¿Cuántas veces reciclas?</label>
+      <select id="reciclaje">
+        <option value="1">1 vez</option>
+        <option value="2">2 veces</option>
+        <option value="3">3 veces</option>
+        <option value="4">4 veces</option>
+        <option value="5">5 veces</option>
+      </select>
+
+      <label> ¿Cuántos días usas transporte público?</label>
+      <select id="transporte">
+        <option value="0">0 días</option>
+        <option value="1">1 día</option>
+        <option value="2">2 días</option>
+        <option value="3">3 días</option>
+        <option value="4">4 días</option>
+        <option value="5">5 días</option>
+      </select>
+
+     
+      <label> ¿Plantas o cuidas plantas en casa?</label>
+      <select id="plantas">
+        <option value="si">Sí</option>
+        <option value="no">No</option>
+      </select>
+
+      <label> ¿Apagas las luces al salir de un cuarto?</label>
+      <select id="luces">
+        <option value="siempre">Siempre</option>
+        <option value="aveces">A veces</option>
+        <option value="nunca">Nunca</option>
+      </select>
+
+      <label> ¿Usas bolsas reutilizables al comprar?</label>
+      <select id="bolsas">
+        <option value="siempre">Siempre</option>
+        <option value="aveces">A veces</option>
+        <option value="nunca">Nunca</option>
+      </select>
+
+      <label> ¿Cierras el agua mientras te enjabonas?</label>
+      <select id="cerrarAgua">
+        <option value="si">Sí</option>
+        <option value="no">No</option>
+      </select>
+
+      <label> ¿Tu casa usa energía solar o renovable?</label>
+      <select id="energiaSolar">
+        <option value="si">Sí</option>
+        <option value="parcial">Parcialmente</option>
+        <option value="no">No</option>
+      </select>
+
+      <label> ¿Separas la basura en orgánica e inorgánica?</label>
+      <select id="separaBasura">
+        <option value="si">Sí</option>
+        <option value="no">No</option>
+      </select>
+
+      <label> ¿Cuántos días vas a pie o en bicicleta?</label>
+      <select id="bici">
+        <option value="0">0 días</option>
+        <option value="1">1 día</option>
+        <option value="2">2 días</option>
+        <option value="3">3 días</option>
+        <option value="4">4 días</option>
+        <option value="5">5 días</option>
+        <option value="6">6 días</option>
+        <option value="7">7 días</option>
+      </select>
+
+      <button onclick="calcularPuntos()">Calcular puntos</button>
+
+      <div id="resultado"></div>
+
+      <div class="barra-container">
+        <div class="barra" id="barraProgreso"></div>
+      </div>
+    </div>
+
+   
+    <div class="stat-box" style="margin-top:25px;">
+      <h2> Tu impacto ambiental</h2>
+      <p style="color:#555; margin-bottom:5px;">Lo que haces en el Eco Challenge ayuda a reducir el impacto ambiental global.</p>
+      <div class="impacto-grid">
+        <div class="impacto">
+          <h3> Agua ahorrada</h3>
+          <p id="aguaAhorrada">0 L</p>
+        </div>
+        <div class="impacto">
+          <h3> CO₂ reducido</h3>
+          <p id="co2Reducido">0 kg</p>
+        </div>
+        <div class="impacto">
+          <h3> Residuos evitados</h3>
+          <p id="residuos">0</p>
+        </div>
+      </div>
+    </div>
+
+   
+    <div class="challenge-box">
+      <h2> Top 10 Ecológico</h2>
+      <div class="ranking" id="ranking"></div>
+    </div>
+
+  </div>
+
+  <div id="estadisticas" class="page">
+    <h1> Estadísticas</h1>
+    <div class="stats">
+      <div class="stat-box">
+        <h2>200</h2>
+        <p>Litros de agua ahorrados</p>
+      </div>
+      <div class="stat-box">
+        <h2>1K</h2>
+        <p>Árboles plantados</p>
+      </div>
+      <div class="stat-box">
+        <h2>800kg</h2>
+        <p>CO₂ reducido</p>
+      </div>
+
+    </div>
+  </div>
+
+ 
+  <div id="galeria" class="page">
+    <h1> Galería Ecológica</h1>
+    <div class="galeria">
+      <img src="num30.jpeg" alt="Naturaleza">
+      <img src="num31.jpeg" alt="Bosque">
+      <img src="num32.jpg" alt="Agua">
+      <img src="num33.jpg" alt="Montaña">
+      <img src="num34.jpg" alt="Paisaje">
+     
+    </div>
+  </div>
+
+  
+  <div id="nosotros" class="page">
+    <div class="challenge-box">
+      <h1> Sobre Nosotros</h1>
+      <br>
+      <p style="font-size:16px; line-height:1.8; color:#555;">
+        Somos un equipo de estudiantes comprometidos con el medio ambiente.
+        EcoWorld nació como un proyecto escolar con la misión de concientizar
+        a nuestra comunidad sobre el cuidado del agua y el cambio climático.
+        Creemos que pequeñas acciones generan grandes cambios. 
+      </p>
+    </div>
+  </div>
+
+  
+  <div id="contacto" class="page">
+    <div class="challenge-box">
+      <h1> Contacto</h1>
+      <br>
+      <input type="text" id="contactoNombre" placeholder="Nombre" style="margin-bottom:10px;">
+      <input type="email" id="contactoCorreo" placeholder="Correo" style="margin-bottom:10px;">
+      <input type="text" id="contactoComentario" placeholder="Comentario">
+      <button onclick="enviarContacto()">Enviar</button>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  <p>Proyecto Escolar - EcoWorld 2026 </p>
+</footer>
+
+<script>
+
+function toggleDark(){
+  document.body.classList.toggle("dark");
+  const isDark = document.body.classList.contains("dark");
+  document.getElementById("darkIcon").textContent  = isDark ? "" : "";
+  document.getElementById("darkLabel").textContent = isDark ? "Claro" : "Oscuro";
+}
+
+const music    = document.getElementById("bgMusic");
+const musicBtn  = document.getElementById("musicBtn");
+const musicWave = document.getElementById("musicWave");
+let playing = false;
+
+function toggleMusic(){
+  if(playing){
+    music.pause();
+    musicBtn.textContent = "▶";
+    musicWave.classList.add("paused");
+    playing = false;
+  } else {
+    music.play().catch(()=>{});
+    musicBtn.textContent = "⏸";
+    musicWave.classList.remove("paused");
+    playing = true;
+  }
+}
+
+function toggleMenu(){
+  document.getElementById("sidebar").classList.toggle("active");
+  document.getElementById("content").classList.toggle("shift");
+}
+
+function toggleSubmenu(id){
+  let submenu = document.getElementById(id);
+  submenu.style.display = submenu.style.display === "block" ? "none" : "block";
+}
+
+function cambiarPagina(pagina){
+  let paginas = document.querySelectorAll(".page");
+  paginas.forEach(p => p.classList.remove("active"));
+  document.getElementById(pagina).classList.add("active");
+  window.scrollTo(0, 0);
+}
+
+function actualizarReloj(){
+  let ahora = new Date();
+  document.getElementById("clock").innerHTML = ahora.toLocaleTimeString();
+}
+setInterval(actualizarReloj, 1000);
+actualizarReloj();
+
+const frases = [
+  " Pequeñas acciones generan grandes cambios",
+  " Cada gota cuenta",
+  " El futuro depende de nosotros",
+  " Reciclar es amar el planeta",
+  " Planta vida, planta árboles"
+];
+let fraseActual = 0;
+function cambiarFrase(){
+  const frase = document.getElementById("ecoFrase");
+  frase.innerHTML = frases[fraseActual];
+  fraseActual = (fraseActual + 1) % frases.length;
+}
+setInterval(cambiarFrase, 3000);
+cambiarFrase();
+
+function flipCard(card){
+  card.classList.toggle("flipped");
+}
+
+let ranking = [
+  {name:"Andrea", puntos:420},
+  {name:"Luis", puntos:390},
+  {name:"Sofía", puntos:360},
+  {name:"Carlos", puntos:320},
+  {name:"Fernanda", puntos:300},
+  {name:"Miguel", puntos:280},
+  {name:"Elena", puntos:240},
+  {name:"Diego", puntos:220},
+  {name:"Ana", puntos:200},
+  {name:"José", puntos:180}
+];
+
+function calcularPuntos(){
+  let nombre = document.getElementById("nombre").value;
+  if(nombre === ""){
+    alert("Escribe tu nombre");
+    return;
+  }
+  let ducha        = parseInt(document.getElementById("ducha").value);
+  let agua         = parseInt(document.getElementById("agua").value);
+  let reciclaje    = parseInt(document.getElementById("reciclaje").value);
+  let transporte   = parseInt(document.getElementById("transporte").value);
+  let plantas      = document.getElementById("plantas").value;
+  let luces        = document.getElementById("luces").value;
+  let bolsas       = document.getElementById("bolsas").value;
+  let cerrarAgua   = document.getElementById("cerrarAgua").value;
+  let energiaSolar = document.getElementById("energiaSolar").value;
+  let separaBasura = document.getElementById("separaBasura").value;
+  let bici         = parseInt(document.getElementById("bici").value);
+  let puntos = 0;
+  if(ducha <= 5)       puntos += 100;
+  else if(ducha <= 8)  puntos += 70;
+  else if(ducha <= 10) puntos += 40;
+  else                 puntos += 10;
+  puntos += agua       * 20;
+  puntos += reciclaje  * 15;
+  puntos += transporte * 25;
+  if(plantas === "si") puntos += 30;
+  if(luces === "siempre")    puntos += 40;
+  else if(luces === "aveces") puntos += 20;
+  if(bolsas === "siempre")    puntos += 35;
+  else if(bolsas === "aveces") puntos += 15;
+  if(cerrarAgua === "si") puntos += 50;
+  if(energiaSolar === "si")      puntos += 60;
+  else if(energiaSolar === "parcial") puntos += 30;
+  if(separaBasura === "si") puntos += 40;
+  puntos += bici * 20;
+
+  let nivel = "";
+  if(puntos >= 600)      nivel = " Leyenda Verde";
+  else if(puntos >= 400) nivel = " Eco Master";
+  else if(puntos >= 250) nivel = " Protector Ambiental";
+  else if(puntos >= 100) nivel = " Aprendiz Ecológico";
+  else                   nivel = " Eco Principiante";
+
+  document.getElementById("resultado").innerHTML =
+    " " + nombre + ", tus puntos ecológicos son: <strong>" + puntos + "</strong>" +
+    "<br><br> Nivel: " + nivel;
+
+  let progreso = Math.min((puntos / 700) * 100, 100);
+  document.getElementById("barraProgreso").style.width = progreso + "%";
+  
+  let litrosBase   = 20 * 8;
+  let litrosUsados = ducha * 8;
+  let aguaAhorrada = Math.max(0, litrosBase - litrosUsados) + (agua * 10);
+  if(cerrarAgua === "si") aguaAhorrada += 15;
+
+  let co2Reducido = transporte * 2.4 + bici * 1.5;
+  if(energiaSolar === "si")           co2Reducido += 5;
+  else if(energiaSolar === "parcial") co2Reducido += 2.5;
+
+  let residuosEvitados = reciclaje * 3;
+  if(separaBasura === "si") residuosEvitados += 5;
+  if(bolsas === "siempre")  residuosEvitados += 4;
+  else if(bolsas === "aveces") residuosEvitados += 2;
+
+  animarValor("aguaAhorrada", aguaAhorrada,              " L");
+  animarValor("co2Reducido",  parseFloat(co2Reducido.toFixed(1)), " kg");
+  animarValor("residuos",     residuosEvitados,           "");
+
+  ranking.push({name: nombre, puntos: puntos});
+  ranking.sort((a, b) => b.puntos - a.puntos);
+  ranking = ranking.slice(0, 10);
+  mostrarRanking();
+}
+
+function animarValor(idElemento, valorFinal, sufijo){
+  let elemento = document.getElementById(idElemento);
+  let pasos     = 40;
+  let inicio    = 0;
+  let incremento = valorFinal / pasos;
+  let contador  = 0;
+
+  let intervalo = setInterval(function(){
+    contador++;
+    inicio += incremento;
+    if(contador >= pasos){
+      clearInterval(intervalo);
+      elemento.textContent = valorFinal + sufijo;
+    } else {
+      elemento.textContent = Math.round(inicio) + sufijo;
+    }
+  }, 30);
+}
+
+function mostrarRanking(){
+  let contenedor = document.getElementById("ranking");
+  contenedor.innerHTML = "";
+  ranking.forEach((persona, index) => {
+    let emoji = "";
+    if(index === 0)      emoji = "";
+    else if(index === 1) emoji = "";
+    else if(index === 2) emoji = "";
+    else                 emoji = (index + 1) + ".";
+
+    contenedor.innerHTML += `
+      <div class="rank-item">
+        <span>${emoji} ${persona.name}</span>
+        <span>${persona.puntos} pts</span>
+      </div>`;
+  });
+}
+mostrarRanking();
+
+
+function enviarContacto(){
+  document.getElementById("contactoNombre").value = "";
+  document.getElementById("contactoCorreo").value = "";
+  document.getElementById("contactoComentario").value = "";
+  alert("¡Mensaje enviado! Gracias por contactarnos ");
+}
+
+function sonidoClick(){
+  let audio = new Audio("https://www.soundjay.com/buttons/sounds/button-09.mp3");
+  audio.play();
+}
+document.querySelectorAll("button").forEach(btn => {
+  btn.addEventListener("click", sonidoClick);
+});
+
+</script>
+</body>
+</html>
